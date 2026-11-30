@@ -1,0 +1,3 @@
+Upstream: https://github.com/MoritzTho/FLAR-SVD.git
+Commit: 4b567305daf5d18f5dac8a310921250f089d8f30
+Snapshot: default branch, shallow clone
