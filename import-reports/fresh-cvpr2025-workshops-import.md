@@ -7,3 +7,4 @@ Only the 11 licensed sources from the two newly uploaded lists are cloned. No up
 - **Omitted file >20 MiB**: X-Few-_CD-FSOD/build/temp.linux-x86_64-3.8/root/autodl-tmp/CDFSOD-benchmark-main/detectron2/layers/csrc/vision.o
 - **IMPORTED**: X-Few-_CD-FSOD | https://github.com/johnmaijer/X-Few-_CD-FSOD.git | upstream `fbe0e5118789dd9f4768daaa25d5253284274bee` | license: Apache-2.0
 - **IMPORTED**: FLAR-SVD | https://github.com/MoritzTho/FLAR-SVD.git | upstream `4b567305daf5d18f5dac8a310921250f089d8f30` | license: CC0-1.0
+- **IMPORTED**: CARN | https://github.com/rrgaire/CARN.git | upstream `c7db33a9ef8f19570c0c560fe3c3e9b9a77f413e` | license: MIT
