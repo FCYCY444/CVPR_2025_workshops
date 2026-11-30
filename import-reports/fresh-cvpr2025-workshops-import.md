@@ -13,3 +13,4 @@ Only the 11 licensed sources from the two newly uploaded lists are cloned. No up
 - **IMPORTED**: AL-CycleGAN | https://github.com/ganatma/AL-CycleGAN.git | upstream `32c3f523ceb19a6084ee1ed68ad43ae5ca9365d0` | license: MIT
 - **IMPORTED**: moviad | https://github.com/AMCO-UniPD/moviad.git | upstream `02db44f17de0a1c0c68c62e8e914b98227f9e6ed` | license: Apache-2.0
 - **IMPORTED**: NExNet_Seg | https://github.com/MAIN-Lab/NExNet_Seg.git | upstream `ec45d7871ebbb1b065485aa24d68ef42f10e607a` | license: MIT
+- **IMPORTED**: viad-benchmark | https://github.com/abc-125/viad-benchmark.git | upstream `d527c76da55add141f1e8be620fb80410fa025e6` | license: Apache-2.0
