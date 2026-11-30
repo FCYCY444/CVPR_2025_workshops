@@ -1,0 +1,132 @@
+name: Import fresh CVPR 2025 Workshops licensed sources
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-fresh-cvpr2025-workshops.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fresh-cvpr2025-workshops-source-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out new reference collection
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Import one licensed upstream repository per commit
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_LFS_SKIP_SMUDGE: "1"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p import-reports
+          report="import-reports/fresh-cvpr2025-workshops-import.md"
+          if [ ! -f "$report" ]; then
+            printf '# CVPR 2025 Workshops source snapshot import report\n\n' > "$report"
+            printf 'Only the 11 licensed sources from the two newly uploaded lists are cloned. No upstream scripts are executed.\n\n' >> "$report"
+          fi
+          copied=0
+          failures=0
+          while IFS='|' read -r folder url license || [ -n "$folder" ]; do
+            [ -n "$folder" ] || continue
+            echo "::group::Import $folder"
+            if [ ! -f "$folder/SOURCE.md" ]; then
+              echo "Expected SOURCE.md missing for $folder"
+              exit 1
+            fi
+            if [ -f "$folder/UPSTREAM_COMMIT.txt" ]; then
+              echo "$folder already imported; skipping duplicate"
+              echo "::endgroup::"
+              continue
+            fi
+            temp="$(mktemp -d)"
+            success=0
+            for attempt in 1 2 3; do
+              if git -c core.hooksPath=/dev/null clone --quiet --depth 1 --single-branch --filter=blob:none "$url" "$temp/upstream"; then
+                success=1
+                break
+              fi
+              rm -rf "$temp/upstream"
+              sleep "$((attempt * 7))"
+            done
+            if [ "$success" -ne 1 ]; then
+              printf -- '- **FAILED clone**: %s | %s\n' "$folder" "$url" >> "$report"
+              failures=$((failures + 1))
+              rm -rf "$temp"
+              echo "::endgroup::"
+              continue
+            fi
+            if ! find "$temp/upstream" -maxdepth 1 -type f | grep -Eiq '/(LICENSE|LICENCE|COPYING)([.].*)?$'; then
+              printf -- '- **SKIPPED; upstream license not present**: %s | %s\n' "$folder" "$url" >> "$report"
+              failures=$((failures + 1))
+              rm -rf "$temp"
+              echo "::endgroup::"
+              continue
+            fi
+            upstream_sha="$(git -C "$temp/upstream" rev-parse HEAD)"
+            rm -rf "$temp/upstream/.git"
+            while IFS= read -r file; do
+              [ -n "$file" ] || continue
+              rel="$(realpath --relative-to="$temp/upstream" "$file")"
+              printf -- '- **Omitted file >20 MiB**: %s/%s\n' "$folder" "$rel" >> "$report"
+              rm -f -- "$file"
+            done < <(find "$temp/upstream" -type f -size +20M -print)
+            cp "$folder/SOURCE.md" "$temp/SOURCE.md"
+            cp -a "$temp/upstream/." "$folder/"
+            cp "$temp/SOURCE.md" "$folder/SOURCE.md"
+            printf 'Upstream: %s\nCommit: %s\nSnapshot: default branch, shallow clone\n' "$url" "$upstream_sha" > "$folder/UPSTREAM_COMMIT.txt"
+            printf -- '- **IMPORTED**: %s | %s | upstream `%s` | license: %s\n' "$folder" "$url" "$upstream_sha" "$license" >> "$report"
+            git add -f -- "$folder"
+            git add -- "$report"
+            if ! git diff --cached --quiet; then
+              git commit --quiet -m "Import CVPR 2025 Workshops licensed source: $folder"
+              pushed=0
+              for attempt in 1 2 3 4 5; do
+                if git push origin HEAD:main; then
+                  pushed=1
+                  break
+                fi
+                echo "Remote push retry for $folder ($attempt)"
+                sleep "$((attempt * 12))"
+              done
+              if [ "$pushed" -ne 1 ]; then
+                echo "Unable to push $folder after repeated attempts"
+                exit 1
+              fi
+            fi
+            copied=$((copied + 1))
+            rm -rf "$temp"
+            echo "::endgroup::"
+          done < .github/fresh-cvpr2025-workshops-import.tsv
+          printf '\nThe remaining seven projects are link-only because redistribution rights were not verified.\n' >> "$report"
+          printf 'External datasets, original git history, git submodules, Git LFS objects, pretrained model weights and files omitted due to size might not be available in the copied directories.\n' >> "$report"
+          git add -- "$report"
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Finalize CVPR 2025 Workshops new source import report"
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              if git push origin HEAD:main; then
+                pushed=1
+                break
+              fi
+              sleep "$((attempt * 12))"
+            done
+            if [ "$pushed" -ne 1 ]; then
+              echo "Unable to push final source import report"
+              exit 1
+            fi
+          fi
+          echo "Imported projects: $copied; clone/license errors: $failures"
+          if [ "$failures" -gt 0 ]; then
+            exit 1
+          fi
