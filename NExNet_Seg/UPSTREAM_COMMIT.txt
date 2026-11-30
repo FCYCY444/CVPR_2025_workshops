@@ -1,0 +1,3 @@
+Upstream: https://github.com/MAIN-Lab/NExNet_Seg.git
+Commit: ec45d7871ebbb1b065485aa24d68ef42f10e607a
+Snapshot: default branch, shallow clone

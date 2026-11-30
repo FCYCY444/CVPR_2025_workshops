@@ -12,3 +12,4 @@ Only the 11 licensed sources from the two newly uploaded lists are cloned. No up
 - **IMPORTED**: banana-defect-segmentation | https://github.com/manuelknott/banana-defect-segmentation.git | upstream `0ab1f26c4cd7d356da78cdd868078d30ec4d51d6` | license: MIT
 - **IMPORTED**: AL-CycleGAN | https://github.com/ganatma/AL-CycleGAN.git | upstream `32c3f523ceb19a6084ee1ed68ad43ae5ca9365d0` | license: MIT
 - **IMPORTED**: moviad | https://github.com/AMCO-UniPD/moviad.git | upstream `02db44f17de0a1c0c68c62e8e914b98227f9e6ed` | license: Apache-2.0
+- **IMPORTED**: NExNet_Seg | https://github.com/MAIN-Lab/NExNet_Seg.git | upstream `ec45d7871ebbb1b065485aa24d68ef42f10e607a` | license: MIT
