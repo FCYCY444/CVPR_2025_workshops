@@ -1,0 +1,3 @@
+Upstream: https://github.com/kernel-machine/vit4v.git
+Commit: 63dc394c26ca901d89efcc9264344d237facff96
+Snapshot: default branch, shallow clone
