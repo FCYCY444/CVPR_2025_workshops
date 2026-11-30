@@ -9,3 +9,4 @@ Only the 11 licensed sources from the two newly uploaded lists are cloned. No up
 - **IMPORTED**: FLAR-SVD | https://github.com/MoritzTho/FLAR-SVD.git | upstream `4b567305daf5d18f5dac8a310921250f089d8f30` | license: CC0-1.0
 - **IMPORTED**: CARN | https://github.com/rrgaire/CARN.git | upstream `c7db33a9ef8f19570c0c560fe3c3e9b9a77f413e` | license: MIT
 - **IMPORTED**: vit4v | https://github.com/kernel-machine/vit4v.git | upstream `63dc394c26ca901d89efcc9264344d237facff96` | license: CC BY-NC-ND 4.0（非商业；不得分发改编版本）
+- **IMPORTED**: banana-defect-segmentation | https://github.com/manuelknott/banana-defect-segmentation.git | upstream `0ab1f26c4cd7d356da78cdd868078d30ec4d51d6` | license: MIT
